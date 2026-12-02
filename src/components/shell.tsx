@@ -33,7 +33,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-sm tracking-[0.16em] text-[#6d6256] uppercase">Level Up Inc</p>
+              <p className="text-sm tracking-[0.16em] text-[#6d6256] uppercase">Level Up LLC</p>
               <h1 className="font-note mt-1 text-4xl text-[#24352f] sm:text-5xl">Caretaker Check-in</h1>
               <p className="mt-2 max-w-xl text-lg leading-relaxed text-[#3e5148]">
                 A calm daily note for someone looking after a relative who lives alone.
@@ -68,7 +68,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="mx-auto max-w-5xl px-4 pb-10 text-sm leading-relaxed text-[#6d6256] sm:px-6">
-        Mark Yukhimets · Level Up Inc · MIT license · Built for the Cognizant Open Agentic Web Challenge.
+        Mark Yukhimets · Level Up LLC · MIT license · Built for the Cognizant Open Agentic Web Challenge.
         Event metadata only. No video.
       </footer>
     </div>

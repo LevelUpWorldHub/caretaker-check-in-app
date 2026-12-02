@@ -2,7 +2,7 @@
 
 A calm daily note for someone looking after a relative who lives alone. The page watches door and motion **metadata** against a routine you can edit. When the morning is quiet, it drafts a gentle check-in and waits. Nothing is sent unless you copy it yourself.
 
-Built by Mark Yukhimets, Level Up Inc, for the [Cognizant Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/). The agent network follows the [minimum viable specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md).
+Built by Mark Yukhimets, Level Up LLC, for the [Cognizant Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/). The agent network follows the [minimum viable specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md).
 
 ## Run locally
 
