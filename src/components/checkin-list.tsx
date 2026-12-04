@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useCare } from "@/components/care-provider";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { checkInCardKey } from "@/lib/card-key";
 import type { CheckIn } from "@/lib/types";
 
 function Card({ item }: { item: CheckIn }) {
@@ -115,7 +116,7 @@ export function CheckInList() {
       ) : (
         <div className="grid gap-4">
           {ordered.map((item) => (
-            <Card key={`${item.id}:${item.updatedAt}`} item={item} />
+            <Card key={checkInCardKey(item)} item={item} />
           ))}
         </div>
       )}
