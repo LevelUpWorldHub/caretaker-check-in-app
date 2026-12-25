@@ -59,3 +59,23 @@ describe("/api/llm router proxy", () => {
     expect(((await response.json()) as { content: string }).content).toBe("hello");
   });
 });
+
+describe("/api/llm upstream refusal status", () => {
+  it("returns 400, not 502, when the router rejects the visitor key with 400", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ error: "bad key" }), { status: 400 })));
+    const response = await POST(request("https://api.x.ai/v1", "Bearer stand-in-key"));
+    expect(response.status).toBe(400);
+  });
+
+  it("returns 401 when the router rejects the key with 401", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 401 })));
+    const response = await POST(request("https://api.x.ai/v1", "Bearer stand-in-key"));
+    expect(response.status).toBe(401);
+  });
+
+  it("still returns 502 when the router fails with 500", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 500 })));
+    const response = await POST(request("https://api.x.ai/v1", "Bearer visitor-key"));
+    expect(response.status).toBe(502);
+  });
+});

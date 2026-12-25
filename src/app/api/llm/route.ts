@@ -111,15 +111,19 @@ export async function POST(request: Request) {
   } catch (error) {
     const status = error instanceof HttpStatusError ? error.status : 0;
     console.error("llm proxy failed", status || "network");
+    // Pass a router refusal (a 4xx such as a rejected key, which xAI answers with 400) back as a 4xx.
+    // Only timeouts, rate limits, payment problems, and router or network failures are 5xx.
+    const refused = status >= 400 && status < 500 && ![402, 408, 429].includes(status);
+    const clientStatus = status === 401 || status === 403 ? 401 : refused ? 400 : 502;
     return Response.json(
       {
         error: "model_unavailable",
         message:
-          status === 401
+          clientStatus === 401 || refused
             ? "The key was rejected. Check it, or switch to grounded mode."
             : "The model didn't answer. Grounded mode can still read the page.",
       },
-      { status: status === 401 ? 401 : 502 },
+      { status: clientStatus },
     );
   }
 }
