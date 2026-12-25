@@ -43,7 +43,7 @@ export function Shell({ children }: { children: ReactNode }) {
               The watch drafts a hello. You decide whether to send it.
             </p>
           </div>
-          <nav aria-label="Sections" className="flex gap-2 overflow-x-auto pb-1">
+          <nav aria-label="Sections" className="flex flex-wrap gap-2 pb-1">
             {LINKS.map(([href, label]) => {
               const active = pathname === href;
               return (

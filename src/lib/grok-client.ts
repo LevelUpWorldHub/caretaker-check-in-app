@@ -42,6 +42,6 @@ export async function requestGrokNote(input: {
   const chatBody = buildChatBody({ ...input.payload, model: input.model });
   const payload = await postJson(`${base}/chat/completions`, input.apiKey, chatBody);
   const text = extractGrokText(payload);
-  if (!text) throw new Error("Grok returned no text.");
+  if (!text) throw new Error("The model returned no text.");
   return text;
 }

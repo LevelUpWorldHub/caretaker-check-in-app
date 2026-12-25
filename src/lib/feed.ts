@@ -15,7 +15,7 @@ export function selectFeed(input: {
     source: "simulated",
     simulated: true,
     label: `Simulated feed — ${scenarioLabel(input.settings.scenario)}`,
-    detail: "Practice data for the demo. No camera, no video, and no Ring account.",
+    detail: "Practice data for the demo. No camera, no video, and no doorbell camera account.",
   };
 
   const withRoles = input.ringEvents.map((event) => ({
@@ -36,9 +36,9 @@ export function selectFeed(input: {
       feed: {
         source: "ring",
         simulated: false,
-        label: "Ring metadata",
+        label: "Doorbell camera metadata",
         detail:
-          "Door and motion metadata from the Ring Partner API. Video, snapshots, and live streams are never requested.",
+          "Door and motion metadata from the doorbell camera service. Video, snapshots, and live streams are never requested.",
       },
     };
   }
@@ -49,8 +49,8 @@ export function selectFeed(input: {
       feed: {
         source: "ring",
         simulated: false,
-        label: "Ring metadata — last sync",
-        detail: "The Playground token expired. Showing the last metadata sync. Generate a new token in Settings.",
+        label: "Doorbell camera metadata — last sync",
+        detail: "The camera access token expired. Showing the last metadata sync. Generate a new token in Settings.",
       },
     };
   }
@@ -62,7 +62,7 @@ export function selectFeed(input: {
         ...simulated,
         detail:
           input.settings.ringDetail ||
-          "Ring didn't return metadata, so the simulated feed is on. Nothing was invented as if it came from a camera.",
+          "The doorbell camera didn't return metadata, so the simulated feed is on. Nothing was invented as if it came from a camera.",
       },
     };
   }

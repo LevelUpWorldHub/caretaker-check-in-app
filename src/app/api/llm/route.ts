@@ -53,7 +53,7 @@ export async function POST(request: Request) {
   const apiKey = usingVisitor ? byok : siteKey ? `Bearer ${siteKey}` : "";
   if (!apiKey) {
     return Response.json(
-      { error: "model_unavailable", message: "Add a key in the companion, or set XAI_API_KEY on the server." },
+      { error: "model_unavailable", message: "Add your own key on the Companion page to use a model. Grounded mode works without one." },
       { status: 503 },
     );
   }

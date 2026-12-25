@@ -7,6 +7,13 @@ const cors = [
 ];
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    // Partner-network URLs published in links.json and agent-manifest.json resolve to the network files.
+    return [
+      { source: "/caretaker_checkin", destination: "/caretaker_checkin.network.json" },
+      { source: "/care_glossary", destination: "/care_glossary.network.json" },
+    ];
+  },
   async headers() {
     return [
       { source: "/agent-manifest.json", headers: cors },
@@ -14,6 +21,8 @@ const nextConfig: NextConfig = {
       { source: "/agent-mcp.json", headers: cors },
       { source: "/caretaker_checkin.network.json", headers: cors },
       { source: "/care_glossary.network.json", headers: cors },
+      { source: "/caretaker_checkin", headers: cors },
+      { source: "/care_glossary", headers: cors },
     ];
   },
 };

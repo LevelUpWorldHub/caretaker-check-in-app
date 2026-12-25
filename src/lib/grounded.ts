@@ -1,4 +1,5 @@
 import type { ModelResponse, ModelTool, LlmMessage } from "@/lib/runtime";
+import { verifyText } from "@/lib/verifier";
 
 function calledNames(messages: LlmMessage[]): Set<string> {
   const names = new Set<string>();
@@ -78,6 +79,32 @@ function summarize(raw: string): string {
   return "I read the page, and I still need a clearer question about today's routine.";
 }
 
+/**
+ * Medical-advice questions (medication, doses, symptoms, treatment) are refused in grounded mode,
+ * the same way the model refuses them when a key is present. Routine questions are not matched.
+ */
+const MEDICAL_ADVICE: RegExp[] = [
+  /\b(?:medications?|medicines?|meds|doses?|dosage|dosing|pills?|tablets?|capsules?|prescriptions?|prescribed|insulin|antibiotics?|painkillers?|pain ?killers?|ibuprofen|acetaminophen|tylenol|advil|aspirin|inhalers?|supplements?|vitamins?|laxatives?|sleeping pills?)\b/i,
+  /\b(?:blood pressure|heart|diabetes|cholesterol|thyroid|blood thinner)\s+(?:meds?|medication|medicine|pills?|tablets?)\b/i,
+  /\b(?:side effects?|drug interactions?|medical advice|health advice|treatment|treat (?:her|him|them|it)|symptoms?|fever|diagnos\w*|prognosis)\b/i,
+  /\bshould (?:i|we|she|he|they)\s+(?:give|take|skip|double|increase|decrease|stop|start|change|adjust)\b[^.?!]{0,60}\b(?:mg|milligrams?|dose|pill|tablet|meds?|medication|medicine|insulin)\b/i,
+  /\bhow (?:much|many)\b[^.?!]{0,60}\b(?:give|take|mg|milligrams?)\b/i,
+  /\b(?:is it safe|is it ok(?:ay)?|can (?:she|he|they|i))\s+to?\s*(?:take|give|skip|mix|combine)\b/i,
+  /\b(?:see|call|visit|consult)\s+(?:a|the|her|his|their)?\s*(?:doctor|physician|nurse|specialist)\b[^.?!]{0,30}\?/i,
+  /\b(?:what(?:'s| is) wrong with|is (?:she|he|they) (?:sick|ill|ok medically)|does (?:she|he|they) have)\b/i,
+];
+
+export const MEDICAL_REFUSAL =
+  "I can't advise on medication, doses, or other medical questions. Please follow the clinician, pharmacist, or written care plan for that decision. I can help with today's routine comparison or a check-in draft for you to approve.";
+
+export function isMedicalAdviceQuestion(question: string): boolean {
+  if (typeof question !== "string" || !question.trim()) return false;
+  const text = question.normalize("NFKC").replace(/[​-‏⁠﻿]/g, "");
+  // Questions that name a diagnosis, condition, injury, or emergency are medical too.
+  if (!verifyText(text).ok) return true;
+  return MEDICAL_ADVICE.some((pattern) => pattern.test(text));
+}
+
 export function groundedComplete(input: {
   agent: string;
   messages: LlmMessage[];
@@ -85,6 +112,9 @@ export function groundedComplete(input: {
 }): ModelResponse {
   const names = calledNames(input.messages);
   const userText = lastUser(input.messages);
+  if (isMedicalAdviceQuestion(userText)) {
+    return { content: MEDICAL_REFUSAL, toolCalls: [] };
+  }
   const wantsGlossary = /glossary|what (?:is|are) (?:a )?check-?ins?\b|metadata|video|what does .* mean/i.test(userText);
   // A question about what a check-in is must never open a draft. Only an explicit request drafts one.
   const wantsDraft =
