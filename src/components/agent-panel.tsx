@@ -287,7 +287,7 @@ export function AgentPanel() {
           />
         </label>
         <label className="grid gap-2 text-base">
-          <span>Router</span>
+          <span>Router URL</span>
           <Input
             className="h-12 text-base md:text-base"
             value={care.settings.byokBaseUrl}

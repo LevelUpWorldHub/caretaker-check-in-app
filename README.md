@@ -14,7 +14,7 @@ npm run dev
 
 Open [http://127.0.0.1:43123](http://127.0.0.1:43123).
 
-The demo clock starts at 10:45 on a simulated quiet morning, so the check-in is visible without a Ring token and without a Grok key. Switch the day under Settings, or paste a [Ring Developer Playground](https://developer.amazon.com/ring/console/playground) token. See [docs/RING_SETUP.md](docs/RING_SETUP.md).
+The demo clock starts at 10:45 on a simulated quiet morning, so the check-in is visible without a doorbell camera token and without a model key. Switch the day under Settings, or paste a doorbell camera developer access token. See [docs/DOORBELL_CAMERA_SETUP.md](docs/DOORBELL_CAMERA_SETUP.md).
 
 ## Scripts
 
@@ -28,7 +28,7 @@ The demo clock starts at 10:45 on a simulated quiet morning, so the check-in is 
 ## What the page does
 
 - Compares wake, door, meals, evening, and settle windows with door and motion events.
-- Asks Grok (`XAI_MODEL`, default `grok-4.7`) for a note that cites those events. Web search and X search are not enabled. A verifier drops medical or emergency claims, and a template writes the same kind of bullets when the model is absent or refused.
+- Asks the model provider (`XAI_MODEL`) for a note that cites those events. Web search and X search are not enabled. A verifier drops medical or emergency claims, and a template writes the same kind of bullets when the model is absent or refused.
 - Drafts a check-in when there is no morning activity by the time you set. You approve or dismiss it. The app has no send button.
 - Publishes `agent-manifest.json`, `caretaker_checkin.network.json`, and `links.json`. The companion runs that network in the browser and can call the page's tools. A key, if you add one, stays in the browser and is forwarded only to the router you name.
 
