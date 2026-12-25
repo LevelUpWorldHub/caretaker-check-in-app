@@ -1,15 +1,16 @@
 import { HttpStatusError, isRetryable, withResilience } from "@/lib/resilience";
-import { RouterUrlError, assertRouterUrl } from "@/lib/router-guard";
+import { RouterUrlError } from "@/lib/router-guard";
+import { assertRouterUrlResolved } from "@/lib/router-guard-server";
 import { sanitizeModelTools, type ToolSpec } from "@/lib/sanitize";
 
 export const dynamic = "force-dynamic";
 
 type ToolCall = { id: string; name: string; arguments: Record<string, unknown> };
 
-function routerFrom(header: string | null): string {
-  // The server's own router comes from the environment and is trusted. A visitor router must be allowlisted.
+async function routerFrom(header: string | null): Promise<string> {
+  // The server's own router comes from the environment and is trusted. A visitor router must be allowlisted and DNS-verified.
   if (!header) return (process.env.XAI_BASE_URL || "https://api.x.ai/v1").replace(/\/$/, "");
-  return assertRouterUrl(header).toString().replace(/\/$/, "");
+  return (await assertRouterUrlResolved(header)).toString().replace(/\/$/, "");
 }
 
 function modelFrom(header: string | null, fallback: string): string {
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
 
   let router: string;
   try {
-    router = routerFrom(usingVisitor ? request.headers.get("x-router-base") : null);
+    router = await routerFrom(usingVisitor ? request.headers.get("x-router-base") : null);
   } catch (error) {
     const code = error instanceof RouterUrlError ? error.code : "router_invalid";
     const message = error instanceof RouterUrlError ? error.message : "The router URL was rejected.";
@@ -110,15 +111,19 @@ export async function POST(request: Request) {
   } catch (error) {
     const status = error instanceof HttpStatusError ? error.status : 0;
     console.error("llm proxy failed", status || "network");
+    // Pass a router refusal (a 4xx such as a rejected key, which xAI answers with 400) back as a 4xx.
+    // Only timeouts, rate limits, payment problems, and router or network failures are 5xx.
+    const refused = status >= 400 && status < 500 && ![402, 408, 429].includes(status);
+    const clientStatus = status === 401 || status === 403 ? 401 : refused ? 400 : 502;
     return Response.json(
       {
         error: "model_unavailable",
         message:
-          status === 401
+          clientStatus === 401 || refused
             ? "The key was rejected. Check it, or switch to grounded mode."
             : "The model didn't answer. Grounded mode can still read the page.",
       },
-      { status: status === 401 ? 401 : 502 },
+      { status: clientStatus },
     );
   }
 }

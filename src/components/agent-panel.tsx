@@ -217,11 +217,12 @@ export function AgentPanel() {
           ))}
         </div>
         <div className="flex flex-wrap gap-2">
-          {PROMPTS.map((prompt) => (
+          {PROMPTS.map((prompt, index) => (
             <Button
               key={prompt}
               type="button"
               variant="outline"
+              data-agent-check={index === 0 ? "start" : undefined}
               className="h-auto max-w-full min-w-0 shrink justify-start bg-white px-3 py-2 text-left text-base whitespace-normal break-words"
               onClick={() => void ask(prompt)}
             >
@@ -238,12 +239,13 @@ export function AgentPanel() {
         >
           <Textarea
             className="min-h-24 text-base md:text-base"
+            data-agent-check="input"
             value={draft}
             placeholder="Ask about the morning, or ask for a check-in draft."
             onChange={(event) => setDraft(event.target.value)}
             aria-label="Message the companion"
           />
-          <Button type="submit" className="h-12 w-fit px-5 text-base" disabled={busy}>
+          <Button type="submit" data-agent-check="send" className="h-12 w-fit px-5 text-base" disabled={busy}>
             {busy ? "Working…" : "Send"}
           </Button>
         </form>
@@ -306,10 +308,20 @@ export function AgentPanel() {
             className="h-12 text-base md:text-base"
             type="password"
             autoComplete="off"
+            data-agent-check="key"
             value={care.settings.byokKey}
-            onChange={(event) => care.updateSettings({ byokKey: event.target.value })}
+            onChange={(event) => care.updateSettings({ byokKey: event.target.value, useByok: Boolean(event.target.value.trim()) })}
           />
         </label>
+        <Button
+          type="button"
+          variant="outline"
+          data-agent-check="key-save"
+          className="h-12 bg-white text-base"
+          onClick={() => care.updateSettings({ useByok: Boolean(care.settings.byokKey.trim()) })}
+        >
+          Save key
+        </Button>
         <Button
           type="button"
           variant="outline"
