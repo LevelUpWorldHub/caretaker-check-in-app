@@ -404,7 +404,7 @@ export function CareProvider({ children }: { children: ReactNode }) {
         label: "Browser store",
         state: hydrated ? "ok" : "standby",
         detail: hydrated
-          ? "Routine, drafts, and the Ring token stay in this browser."
+          ? "Routine, drafts, and the doorbell camera token stay in this browser."
           : "Opening saved settings.",
         checkedAt: now,
       },
@@ -441,7 +441,7 @@ export function CareProvider({ children }: { children: ReactNode }) {
       },
       {
         id: "ring",
-        label: "Ring API",
+        label: "Doorbell camera service",
         state:
           settings.ringStatus === "ok"
             ? "ok"
@@ -454,14 +454,14 @@ export function CareProvider({ children }: { children: ReactNode }) {
                   : "standby",
         detail:
           settings.ringStatus === "idle"
-            ? serverHealth?.ring.detail ?? "No token yet. The simulated feed does not need Ring."
+            ? serverHealth?.ring.detail ?? "No token yet. The simulated feed does not need a doorbell camera."
             : settings.ringDetail,
         checkedAt: now,
         attempts: ringAttempts,
       },
       {
         id: "grok",
-        label: "Grok",
+        label: "Model provider",
         state: serverHealth?.grokConfigured ? "ok" : "standby",
         detail: serverHealth?.grokConfigured
           ? `${serverHealth.model} is configured on the server. Web search and X search are off.`
@@ -530,7 +530,7 @@ export function CareProvider({ children }: { children: ReactNode }) {
             ringToken: token,
             sourceMode: "ring",
             ringStatus: "error",
-            ringDetail: data.message ?? "Ring didn't answer.",
+            ringDetail: data.message ?? "The doorbell camera service didn't answer.",
           }));
           return;
         }

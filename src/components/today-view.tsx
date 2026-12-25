@@ -33,7 +33,7 @@ export function TodayView() {
         }
         data-testid="feed-banner"
       >
-        <p className="text-sm tracking-[0.14em] uppercase">{derived.feed.simulated ? "Simulated" : "Ring"}</p>
+        <p className="text-sm tracking-[0.14em] uppercase">{derived.feed.simulated ? "Simulated" : "Doorbell camera"}</p>
         <p className="mt-1 text-lg">{derived.feed.label}</p>
         <p className="mt-1 text-base leading-relaxed">{derived.feed.detail}</p>
       </section>

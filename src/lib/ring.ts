@@ -95,7 +95,7 @@ export function parseHistoryEvents(
       id,
       source: "ring",
       deviceId,
-      deviceName: device?.name ?? "Ring device",
+      deviceName: device?.name ?? "Doorbell camera device",
       role: roles[deviceId] ?? device?.role ?? "other",
       eventType,
       startMs: start,

@@ -51,7 +51,7 @@ export async function POST(request: Request) {
   const token = typeof record.token === "string" ? record.token.trim() : "";
   if (token.length < 20) {
     return Response.json(
-      { ok: false, code: "error", message: "Paste a Playground token first." },
+      { ok: false, code: "error", message: "Paste a doorbell camera access token first." },
       { status: 400 },
     );
   }
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
         code: "expired",
         attempts,
         message:
-          "That Playground token is expired or not accepted. Generate a new one and paste it here. No video was requested.",
+          "That camera access token is expired or not accepted. Generate a new one and paste it here. No video was requested.",
       });
     }
     console.error("ring sync failed", status || "network");
@@ -111,7 +111,7 @@ export async function POST(request: Request) {
       code: "error",
       attempts,
       message:
-        "Ring didn't answer after retries. The simulated feed can stay on so the day remains readable. No video was requested.",
+        "The doorbell camera service didn't answer after retries. The simulated feed can stay on so the day remains readable. No video was requested.",
     });
   }
 }

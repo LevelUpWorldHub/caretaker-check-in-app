@@ -6,7 +6,7 @@ export async function GET() {
   const base = (process.env.RING_API_BASE || "https://api.amazonvision.com").replace(/\/$/, "");
   let ring: { state: "ok" | "degraded" | "down"; detail: string } = {
     state: "down",
-    detail: "Ring host did not answer in time.",
+    detail: "The doorbell camera service did not answer in time.",
   };
   try {
     const response = await fetch(`${base}/v1/devices`, {
@@ -17,13 +17,13 @@ export async function GET() {
     if (kind === "expired" || kind === "forbidden" || kind === "ok") {
       ring = {
         state: "ok",
-        detail: "The Ring host answered an unauthenticated check, so the API is reachable. No token was sent.",
+        detail: "The doorbell camera service answered an unauthenticated check, so the API is reachable. No token was sent.",
       };
     } else {
-      ring = { state: "degraded", detail: `The Ring host returned HTTP ${response.status}.` };
+      ring = { state: "degraded", detail: `The doorbell camera service returned HTTP ${response.status}.` };
     }
   } catch {
-    ring = { state: "down", detail: "The Ring host did not answer within 5 seconds." };
+    ring = { state: "down", detail: "The doorbell camera service did not answer within 5 seconds." };
   }
 
   return Response.json({

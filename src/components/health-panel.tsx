@@ -17,7 +17,7 @@ export function HealthPanel() {
     <div className="grid gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-3xl text-[#24352f]">What is holding</h2>
+          <h2 className="text-3xl text-[#24352f]">What is working</h2>
           <p className="mt-2 max-w-2xl text-lg leading-relaxed text-[#3e5148]">
             Requests time out, retry when the failure is temporary, and fall back to a template or the simulated feed.
             A rejected token stays a rejected token. The page says so instead of pretending the camera answered.
@@ -36,7 +36,7 @@ export function HealthPanel() {
             </div>
             <p className="mt-2 text-base leading-relaxed text-[#3e5148]">{item.detail}</p>
             {typeof item.attempts === "number" ? (
-              <p className="mt-1 text-sm text-[#6d6256]">Last Ring sync attempts: {item.attempts}</p>
+              <p className="mt-1 text-sm text-[#6d6256]">Last doorbell camera sync attempts: {item.attempts}</p>
             ) : null}
           </li>
         ))}

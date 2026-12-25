@@ -14,7 +14,7 @@
 3. Open Check-ins. Approve the wording or copy it. Nothing is transmitted.
 4. Open Companion and ask “How does this morning compare with the usual routine?” The trace shows `routine_reader` and `get_care_state`.
 5. Ask “What is a check-in, and do you watch video?” The same-origin glossary network answers. A different origin asks before it is fetched.
-6. Open Health. Template mode, Ring standby, and the verifier are visible.
+6. Open Health. Template mode, doorbell camera standby, and the verifier are visible.
 7. Fetch `/agent-manifest.json`, `/caretaker_checkin.network.json`, and `/links.json`. They are public and send `Access-Control-Allow-Origin: *`.
 
 ## Spec checklist
@@ -39,15 +39,15 @@ The glossary is a second published network on this origin, which is how a judge 
 The app is a Next.js App Router project.
 
 1. Import the repository in Vercel. Framework preset: Next.js. No extra build command.
-2. Set `XAI_API_KEY` and, if you want a different model, `XAI_MODEL` (default `grok-4.7`). `XAI_BASE_URL` defaults to `https://api.x.ai/v1`.
-3. Leave the Ring token out of Vercel. Visitors paste a Playground token in Settings. It is not stored on the server.
+2. Set `XAI_API_KEY` and, if you want a different model, `XAI_MODEL` (the configured default model). `XAI_BASE_URL` defaults to `https://api.x.ai/v1`.
+3. Leave the doorbell camera token out of Vercel. Visitors paste a camera access token in Settings. It is not stored on the server.
 4. Deploy. Confirm `https://<host>/agent-manifest.json` returns JSON and allows cross-origin GET.
 
 Without `XAI_API_KEY`, the daily note uses the template and the companion runs in grounded mode. Both paths are part of the demo.
 
 ## Tests
 
-`npm test` runs Vitest with no network: baseline comparison, the verifier, template fallback, unsent check-ins, retries and timeouts, Ring path policy, the Grok request body, and the browser runtime.
+`npm test` runs Vitest with no network: baseline comparison, the verifier, template fallback, unsent check-ins, retries and timeouts, doorbell camera path policy, the model request body, and the browser runtime.
 
 ## Video
 

@@ -24,7 +24,7 @@ export const defaultSettings: Settings = {
   ringToken: "",
   ringStatus: "idle",
   ringSyncedAt: null,
-  ringDetail: "No Ring token yet. The simulated feed is on.",
+  ringDetail: "No doorbell camera token yet. The simulated feed is on.",
   byokBaseUrl: "https://api.x.ai/v1",
   byokModel: "grok-4.7",
   byokKey: "",

@@ -158,7 +158,7 @@ export function settleNote(input: {
   if (!input.modelText) {
     return template(
       input.failureDetail ??
-        "Template note. Grok was not called, so each line comes from the routine comparison.",
+        "Written from the routine comparison on this page.",
       false,
     );
   }

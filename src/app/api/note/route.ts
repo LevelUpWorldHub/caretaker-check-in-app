@@ -46,7 +46,7 @@ export async function POST(request: Request) {
         comparison,
         events,
         failureDetail:
-          "Template note. No XAI_API_KEY is set, so each line comes from the routine comparison. No web or X search was used.",
+          "Written from the routine comparison on this page. No web or X search was used.",
       }),
     });
   }
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
       note: settleNote({ modelText, model, relativeName, comparison, events }),
     });
   } catch (error) {
-    const status = error instanceof Error ? error.message : "Grok did not answer.";
+    const status = error instanceof Error ? error.message : "The model did not answer.";
     console.error("note generation failed", status.slice(0, 120));
     return Response.json({
       note: settleNote({
@@ -70,7 +70,7 @@ export async function POST(request: Request) {
         relativeName,
         comparison,
         events,
-        failureDetail: "Grok did not answer in time. The template note is shown instead. No web or X search was used.",
+        failureDetail: "The model did not answer in time, so this note was written from the routine comparison instead. No web or X search was used.",
       }),
     });
   }

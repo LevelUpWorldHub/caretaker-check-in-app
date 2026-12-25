@@ -165,7 +165,7 @@ export function AgentPanel() {
       let note = wantsModel
         ? care.settings.useByok
           ? "Answered with your key. It went only to the router you named."
-          : "Answered with the site Grok configuration. Web search and X search stay off."
+          : "Answered with the site model configuration. Web search and X search stay off."
         : "Grounded mode. The published network still ran, and it used this page's tools without a model call.";
       if (!result.ok && wantsModel) {
         result = await run(groundedComplete);
@@ -287,7 +287,7 @@ export function AgentPanel() {
           />
         </label>
         <label className="grid gap-2 text-base">
-          <span>Router</span>
+          <span>Router URL</span>
           <Input
             className="h-12 text-base md:text-base"
             value={care.settings.byokBaseUrl}
@@ -369,9 +369,7 @@ export function AgentPanel() {
                     : "This updates the routine saved in this browser."}
                 </DialogDescription>
               </DialogHeader>
-              <pre className="max-h-60 overflow-auto rounded-xl bg-[#f7f1e6] p-3 text-sm whitespace-pre-wrap">
-                {JSON.stringify(modal.args, null, 2)}
-              </pre>
+              <ConfirmSummary action={modal.action} args={modal.args} />
               <DialogFooter>
                 <Button type="button" variant="outline" className="h-11" onClick={() => closeModal(false)}>
                   Not now
@@ -402,6 +400,53 @@ export function AgentPanel() {
           ) : null}
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+const ROUTINE_FIELD_LABELS: Record<string, string> = {
+  wakeStart: "Wake window starts",
+  wakeEnd: "Wake window ends",
+  morningCheckBy: "Morning check by",
+  doorStart: "Front-door window starts",
+  doorEnd: "Front-door window ends",
+  lunchStart: "Lunch starts",
+  lunchEnd: "Lunch ends",
+  dinnerStart: "Dinner starts",
+  dinnerEnd: "Dinner ends",
+  eveningStart: "Evening starts",
+  eveningSettleBy: "Settle by",
+};
+
+/** Shows a proposed page change in plain words instead of raw JSON. */
+function ConfirmSummary({ action, args }: { action: string; args: Record<string, unknown> }) {
+  const box = "max-h-60 overflow-auto rounded-xl bg-[#f7f1e6] p-3 text-base leading-relaxed";
+  if (action === "draft_check_in") {
+    const message = typeof args.message === "string" ? args.message : "";
+    const reason = typeof args.reason === "string" ? args.reason : "";
+    return (
+      <div className={box} data-testid="confirm-summary">
+        <p className="text-sm font-medium text-[#6d6256]">Draft check-in</p>
+        <p className="mt-1 whitespace-pre-wrap">{message || "A gentle check-in draft."}</p>
+        {reason ? <p className="mt-2 text-sm text-[#6d6256]">Why: {reason}</p> : null}
+      </div>
+    );
+  }
+  const rows = Object.entries(args).filter(([, value]) => typeof value === "string" || typeof value === "number");
+  return (
+    <div className={box} data-testid="confirm-summary">
+      <p className="text-sm font-medium text-[#6d6256]">Routine changes</p>
+      {rows.length === 0 ? (
+        <p className="mt-1">No routine times would change.</p>
+      ) : (
+        <ul className="mt-1 grid gap-1">
+          {rows.map(([key, value]) => (
+            <li key={key}>
+              {ROUTINE_FIELD_LABELS[key] ?? key.replace(/([A-Z])/g, " $1").toLowerCase()}: {String(value)}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

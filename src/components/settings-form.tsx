@@ -33,7 +33,7 @@ export function SettingsForm() {
       <div>
         <h2 className="text-3xl text-[#24352f]">Household and sources</h2>
         <p className="mt-2 max-w-2xl text-lg leading-relaxed text-[#3e5148]">
-          Names stay in this browser. A Ring token is sent only to this site&apos;s sync route so it can call the Partner
+          Names stay in this browser. A doorbell camera token is sent only to this site&apos;s sync route so it can call the Partner
           API, and it is not written to the server disk. The model key for the companion lives on the Companion page.
         </p>
       </div>
@@ -104,19 +104,19 @@ export function SettingsForm() {
             className="h-12 bg-white px-4 text-base"
             onClick={() => updateSettings({ sourceMode: "ring" })}
           >
-            Use Ring metadata
+            Use doorbell camera metadata
           </Button>
         </div>
         <p className="text-base text-[#3e5148]">
-          Current source: {settings.sourceMode === "simulated" ? "simulated" : "Ring"}. {settings.ringDetail}
+          Current source: {settings.sourceMode === "simulated" ? "simulated" : "doorbell camera"}. {settings.ringDetail}
         </p>
       </section>
 
       <section className="grid gap-4 rounded-[1.4rem] bg-white p-5 ring-1 ring-[#e4d8c8]">
-        <h3 className="text-2xl text-[#24352f]">Ring Playground token</h3>
+        <h3 className="text-2xl text-[#24352f]">Doorbell camera access token</h3>
         <p className="text-base leading-relaxed text-[#3e5148]">
-          Paste a short-lived token from the Ring Developer Playground. The sync reads devices and today&apos;s door and
-          motion history. It never calls a media, snapshot, or livestream URL. Playground tokens often last about 30
+          Paste a short-lived access token from your doorbell camera developer account. The sync reads devices and today&apos;s door and
+          motion history. It never calls a media, snapshot, or livestream URL. These tokens often last about 30
           minutes.
         </p>
         <Textarea
@@ -126,7 +126,7 @@ export function SettingsForm() {
           spellCheck={false}
           placeholder="Paste the access token"
           onChange={(event) => setToken(event.target.value)}
-          aria-label="Ring Playground token"
+          aria-label="Doorbell camera access token"
         />
         <Button
           type="button"

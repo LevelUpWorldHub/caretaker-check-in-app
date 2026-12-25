@@ -17,7 +17,7 @@ export function EventList() {
       </div>
       {derived.events.length === 0 ? (
         <p className="rounded-2xl bg-white px-5 py-6 text-lg leading-relaxed text-[#3e5148] ring-1 ring-[#e4d8c8]">
-          No door or motion events in this view yet. A new Ring link often has an empty history until something happens
+          No door or motion events in this view yet. A newly linked doorbell camera often has an empty history until something happens
           after consent. The simulated feed in Settings can show a full day without a token.
         </p>
       ) : (
@@ -34,7 +34,7 @@ export function EventList() {
                   {event.subtype ? <span className="text-[#6d6256]"> · {event.subtype}</span> : null}
                 </p>
                 <p className="text-sm text-[#6d6256]">
-                  Counts as {event.role === "door" ? "the door" : event.role === "kitchen" ? "a meal" : "other movement"} · {event.source === "simulated" ? "simulated" : "Ring metadata"} · {event.id}
+                  Counts as {event.role === "door" ? "the door" : event.role === "kitchen" ? "a meal" : "other movement"} · {event.source === "simulated" ? "simulated" : "doorbell camera metadata"} · {event.id}
                 </p>
               </div>
             </li>
