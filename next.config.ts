@@ -1,3 +1,4 @@
+import { securityHeaders } from "./src/lib/security-headers";
 import type { NextConfig } from "next";
 
 const cors = [
@@ -16,6 +17,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/:path*", headers: securityHeaders },
       { source: "/agent-manifest.json", headers: cors },
       { source: "/links.json", headers: cors },
       { source: "/agent-mcp.json", headers: cors },
