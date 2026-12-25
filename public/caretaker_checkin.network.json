@@ -10,10 +10,15 @@
   "llm_config": {
     "model": "grok-4.7",
     "router": "https://api.x.ai/v1",
-    "note": "Hints only. The visitor's active router and model win. Do not enable web search or X search."
+    "note": "Hints only. The visitor's active router and model win. Do not enable web search or X search.",
+    "model_name": "grok-4.7"
   },
   "link_slots": {
-    "care_glossary": { "callers": ["care_companion"] }
+    "care_glossary": {
+      "callers": [
+        "care_companion"
+      ]
+    }
   },
   "link_labels": {
     "care_glossary": "the care glossary network"
@@ -31,11 +36,17 @@
               "description": "The caregiver's question or request."
             }
           },
-          "required": ["inquiry"]
+          "required": [
+            "inquiry"
+          ]
         }
       },
       "instructions": "You are the front companion for Caretaker Check-in. Delegate questions about today's door, motion, meals, or the daily note to routine_reader. Delegate requests to draft, write, or prepare a check-in message to checkin_drafter. Questions about what a check-in is, or about metadata versus video, go to care_glossary. Use tool results only and never invent events, times, or devices. Never diagnose, never name a medical condition, and never say there is an emergency or that someone should call emergency services. You cannot send messages. A draft is not a sent message. Never ask for, repeat, or store a Ring token or an API key. Do not use web search or X search. Private care details stay in this page.",
-      "tools": ["routine_reader", "checkin_drafter", "care_glossary"]
+      "tools": [
+        "routine_reader",
+        "checkin_drafter",
+        "care_glossary"
+      ]
     },
     {
       "name": "routine_reader",
@@ -49,7 +60,9 @@
               "description": "What the caregiver wants explained."
             }
           },
-          "required": ["question"]
+          "required": [
+            "question"
+          ]
         }
       },
       "instructions": "Call website_get_care_state before you answer. Explain the windows using the returned details. Cite device names and times from that state. If a field is missing, say so. Do not invent events. Do not draft or send messages. Never diagnose and never claim an emergency. Do not use web search or X search.",
@@ -67,11 +80,15 @@
               "description": "Why a draft was requested."
             }
           },
-          "required": ["reason"]
+          "required": [
+            "reason"
+          ]
         }
       },
       "instructions": "Call website_get_care_state first. If morningMissed is false, say that no check-in is needed and do not call the draft tool. If morningMissed is true, call website_draft_check_in with suggestedCheckIn as the message and a short reason. The tool waits for the caregiver to confirm. If they decline, stop. Never claim a message was sent. Never diagnose and never claim an emergency. Do not use web search or X search.",
       "tools": []
     }
-  ]
+  ],
+  "max_steps": 6,
+  "max_execution_seconds": 25
 }

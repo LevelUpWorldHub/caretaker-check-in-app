@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AgentPanel } from "@/components/agent-panel";
 import { useCare } from "@/components/care-provider";
 import { Citations, WindowList } from "@/components/windows";
 import { formatDay, formatHm } from "@/lib/time";
@@ -9,9 +10,14 @@ export function TodayView() {
   const { ready, settings, derived, note, noteStatus, checkIns, autonomy } = useCare();
   if (!ready || !derived || !note) {
     return (
-      <p className="text-xl text-[#3e5148]" aria-live="polite">
-        Opening today&apos;s note…
-      </p>
+      <div className="grid gap-8">
+        <p className="text-xl text-[#3e5148]" aria-live="polite">
+          Opening today&apos;s note…
+        </p>
+        <section className="rounded-[1.6rem] bg-white/80 p-6 ring-1 ring-[#e4d8c8]" data-testid="home-companion">
+          <AgentPanel />
+        </section>
+      </div>
     );
   }
   const draft = checkIns.find((item) => item.status === "draft");
@@ -86,6 +92,9 @@ export function TodayView() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="rounded-[1.6rem] bg-white/80 p-6 ring-1 ring-[#e4d8c8]" data-testid="home-companion">
+        <AgentPanel />
       </section>
     </div>
   );

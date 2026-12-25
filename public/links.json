@@ -2,7 +2,7 @@
   "version": 1,
   "networks": {
     "caretaker_checkin": {
-      "care_glossary": "/care_glossary"
+      "care_glossary": "https://mallbot-caretaker.vercel.app/care_glossary"
     }
   }
 }
